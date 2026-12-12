@@ -38,8 +38,10 @@ For each question, write two or three sentences in your own words, with one real
 1.
 2.
 3.
-4.
+4.The application calls the api upto 3 more times, each for 1, 2, 4 seconds respectively. If all 3 api calls fail, the handler.py declares an polite exception message
+
 5.
 6.
-7.
+7.it is the sum of the input tokens and the output tokens 
+
 8.
