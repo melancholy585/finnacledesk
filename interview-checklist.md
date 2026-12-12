@@ -36,12 +36,13 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
 1.
-2.
+2.We can verify the correctness of the AI by asking a known question (meaning a question whose answer you already know of), if the AI's answer matches with the given answer, we can say that the AI's answers are valid.
+
 3.
 4.The application calls the api upto 3 more times, each for 1, 2, 4 seconds respectively. If all 3 api calls fail, the handler.py declares an polite exception message
 
 5.
-6.
+6.We use vector embeddings to convert words to numbers so that they can be compared mathematically, then we store them into chromaDB, take the user's prompt into embeddings, calculate the cosine angle between the user's prompt and the other stored vectors, converts them into similarity scores, sends the result to gemini, which then generates a suitable response.
 7.it is the sum of the input tokens and the output tokens 
 
 8.
