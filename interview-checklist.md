@@ -39,17 +39,19 @@ For each question, write two or three sentences in your own words, with one real
 
    separately, the mcp_runtime.py connects to a MCP server which provides the handbook search and a claim tool which filters the result for the request. 
    
-2. We can verify the correctness of the AI by asking a known question (meaning a question whose answer you already know of), if the AI's answer matches with the given answer, we can say that the AI's answers are valid.
+2. The system checks that cited rule IDs came from the handbook search, and the tests check expected behavior; that still doesn’t guarantee every sentence is correct.
 
 3. The agent cannot access another employee's claim, therefore the access is only supplied via a MCP request. 
    It should not hallucinate or forge new data by itself, hence module 2 removes any id that is not present in the handbook
    It should not return any arbitrary claims, the csv is filtered out to avoid this
+   A guard also refuses messages that name another staff ID before the AI call
    
-4. The application calls the api upto 3 more times, each for 1, 2, 4 seconds respectively. If all 3 api calls fail, the handler.py declares an polite exception message
+4. The application calls the api upto 2 more times, each for 1, 2 seconds respectively. If all 3 api calls fail, the handler.py declares an polite exception message
 
-5.
+5. The project uses synthetic employee and claims data, and Gemini receives the user’s message plus relevant tool results. The API key is loaded from the environment, not included in the prompt; the employee ID isn’t taken from the message text, though this demo’s selected ID is not a substitute for real authentication.
+
 6. We use vector embeddings to convert words to numbers so that they can be compared mathematically, then we store them into chromaDB, take the user's prompt into embeddings, calculate the cosine angle between the user's prompt and the other stored vectors, converts them into similarity scores, sends the result to gemini, which then generates a suitable response.
 
-7. it is the sum of the input tokens and the output tokens 
+7. he response reports token counts and elapsed seconds, and the agent can make up to four AI calls for one request.
 
-8.
+8. worked in small steps and checked the behavior with tests, including the claims-tool and agent tests in tests/. I built the claims tool, agent, and code-based claim decisions on top of the project’s existing structure
