@@ -38,7 +38,11 @@ For each question, write two or three sentences in your own words, with one real
 1.
 2.We can verify the correctness of the AI by asking a known question (meaning a question whose answer you already know of), if the AI's answer matches with the given answer, we can say that the AI's answers are valid.
 
-3.
+3. The agent cannot access another employee's claim, therefore the access is only supplied via a MCP request. 
+   It should not hallucinate or forge new data by itself, hence module 2 removes any id that is not present in the handbook
+   It should not return any arbitrary claims, the csv is filtered out to avoid this
+   
+
 4.The application calls the api upto 3 more times, each for 1, 2, 4 seconds respectively. If all 3 api calls fail, the handler.py declares an polite exception message
 
 5.
