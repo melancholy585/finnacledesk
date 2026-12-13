@@ -1,6 +1,6 @@
 # Guide State - Module 3b
 
-**Current Stage:** Finish
+**Current Stage:** Complete
 
 ## Stages Completed
 - [x] Start
@@ -8,9 +8,7 @@
 - [x] Execution Plan
 - [x] Code Generation Plan
 - [x] Code and Test Run
-
-## Stages In Progress
-- [ ] Finish (preparing for commit)
+- [x] Finish
 
 ## Stages Pending
 - [ ] Execution plan

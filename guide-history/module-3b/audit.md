@@ -111,3 +111,9 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Student said:** "Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git grep --cached -lE \"AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_\". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message \"Module 3b: the guard and the agent\"."
 **Done:** Implemented guard.py with regex pattern matching (steps 1-7) and agent.py with LangGraph StateGraph (steps 8-43). All pytest tests passed (12/12). Manual verification: E012 meal limit query cites FIN-001, E017 claim status mentions only EXP-0033, E017 asking about E012's claims is refused with no AI/tool steps. check.py shows 8/8 passed.
 **Decision:** Code and test run complete. Proceeding to Finish stage with git operations.
+
+
+## Finish, 2026-12-13T07:30:58Z
+**Student said:** (commit request approved)
+**Done:** Updated guide-state.md and audit.md. Key check on staged files found no API keys. Committed 8 files with message "Module 3b: the guard and the agent".
+**Decision:** Module 3b complete. The guard blocks privacy violations before any AI call, and the agent loops between model and tools with a 4-call limit to prevent runaway costs.
