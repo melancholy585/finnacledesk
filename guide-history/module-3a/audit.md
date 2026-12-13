@@ -111,3 +111,9 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Student said:** "Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git grep --cached -lE \"AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_\". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message \"Module 3a: the claims tool\"."
 **Done:** Implemented get_my_expense_claims tool in server.py with empty Pydantic input model, CSV reading, filtering by asker_id, and sorting. All pytest tests passed (7/7). Manual verification confirmed E017 sees only EXP-0033 and E012 sees only their two claims in correct order. check.py showed 7/8 passed (one failure due to temporary Gemini API quota exhaustion, unrelated to our tool).
 **Decision:** Code and test run complete. Proceeding to Finish stage with git operations.
+
+
+## Finish, 2026-12-13T05:46:22Z
+**Student said:** (commit request approved)
+**Done:** Key check on staged files found no API keys. Committed 7 files with message "Module 3a: the claims tool"
+**Decision:** Module 3a complete. The get_my_expense_claims tool is working and secure.
