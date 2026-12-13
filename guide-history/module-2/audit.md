@@ -68,3 +68,14 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Student said:** "Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git grep --cached -lE \"AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_\". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message \"Module 2: answers from the handbook\"."
 **Done:** Implemented three functions (split_into_rules, search, found_rule_ids). All tests pass: pytest (6 passed, 1 skipped), build_index.py (12 rules indexed), ask.py meal query (cites FIN-001 only), ask.py FIN-099 query (no citations for made-up rule), check.py (8/8 checks passed).
 **Decision:** Code complete and verified - proceeding to Finish stage
+
+## Finish, 2026-12-12T11:07:18Z
+**Module completed:** Module 2 - Retrieval-Augmented Generation (RAG)
+**What was built:** Implemented three functions that enable RAG over the company handbook: `split_into_rules()` splits the handbook into 12 passages (one per rule with rule_id, title, text, full_content), `search()` finds the TOP_K closest passages by meaning using embeddings and cosine similarity with scores 0-1, and `found_rule_ids()` filters to only rule IDs the search actually found, preventing made-up IDs from appearing as sources.
+**Files changed:** `build_index.py` (filled split_into_rules), `handbook_search.py` (filled search and found_rule_ids)
+**Tests passing:** All pytest tests (6/6, 1 skipped), build_index.py ends with "Rules indexed: 12", meal query cites FIN-001 correctly, FIN-099 query shows no citation, all check.py verifications (8/8)
+**Key implementation details:**
+- split_into_rules: Used RULE_ID_PATTERN.finditer() to find all headings, extracted text from end of each heading to start of next (or end of document), trimmed whitespace
+- search: Called embed_question() and open_collection(), queried Chroma with n_results=TOP_K, converted distances to scores using max(0, min(1, 1 - distance))
+- found_rule_ids: Used RULE_ID.findall() on reply, filtered to passage_ids set, removed duplicates with dict.fromkeys() while preserving order
+- All three functions follow the requirements: passages have all required fields, scores are always 0-1 with higher meaning closer, made-up IDs never become sources
