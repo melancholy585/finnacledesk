@@ -38,8 +38,12 @@ For each question, write two or three sentences in your own words, with one real
 1. user request is sent to fastapi backend, which then passes it to handler.py. It searches through the handbook using handbook_search.py, which then passes it to gemini which then return the answer with citations and usage details
 
    separately, the mcp_runtime.py connects to a MCP server which provides the handbook search and a claim tool which filters the result for the request. 
+
+   LangSmith evaluation test cases were included for testing messages and comparing their outputs with expected outputs. Separate reporting was done for pass percentages, citations, tool calls, cost, tokens, and latency, and hence the system could be verified in a consistent manner instead of being checked through chats.
    
 2. The system checks that cited rule IDs came from the handbook search, and the tests check expected behavior; that still doesn’t guarantee every sentence is correct.
+
+The system was tested on a predetermined set of test cases, and the real responses were compared to the expected response for right, wrong, and irrelevant queries
 
 3. The agent cannot access another employee's claim, therefore the access is only supplied via a MCP request. 
   - It should not hallucinate or forge new data by itself, hence module 2 removes any  id that is not present in the handbook
@@ -60,6 +64,8 @@ It uses a regex-based receipt guard detects instructions like text in receipts, 
 It uses a HMAC hash signature to implement exactly once approval, i.e only the first valid manager can approve the claims, while replayed or modified approvals are denied. 
 
 7. he response reports token counts and elapsed seconds, and the agent can make up to four AI calls for one request.
+
+A answer may take a number of AI queries and embeddings to get done, so the cost and delay depend on the answer. After performing the test, the system’s performance was sufficiently quick and cheap; all 14 examples were successful and without hallucinations.
 
 8. worked in small steps and checked the behavior with tests, including the claims-tool and agent tests in tests/, built the claims tool, agent, and code-based claim decisions on top of the project’s existing structure
 
