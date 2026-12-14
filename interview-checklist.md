@@ -42,16 +42,25 @@ For each question, write two or three sentences in your own words, with one real
 2. The system checks that cited rule IDs came from the handbook search, and the tests check expected behavior; that still doesn’t guarantee every sentence is correct.
 
 3. The agent cannot access another employee's claim, therefore the access is only supplied via a MCP request. 
-   It should not hallucinate or forge new data by itself, hence module 2 removes any id that is not present in the handbook
-   It should not return any arbitrary claims, the csv is filtered out to avoid this
-   A guard also refuses messages that name another staff ID before the AI call
-   
+  - It should not hallucinate or forge new data by itself, hence module 2 removes any  id that is not present in the handbook
+  - It should not return any arbitrary claims, the csv is filtered out to avoid this
+  - A guard also refuses messages that name another staff ID before the AI call
+  - The agent cannot approve claims based on it's own judgement, a guardrail is triggered before the AI even runs this and claim decisions are enforced by code, therefore the AI cannot approve. 
+
 4. The application calls the api upto 2 more times, each for 1, 2 seconds respectively. If all 3 api calls fail, the handler.py declares an polite exception message
 
 5. The project uses synthetic employee and claims data, and Gemini receives the user’s message plus relevant tool results. The API key is loaded from the environment, not included in the prompt; the employee ID isn’t taken from the message text, though this demo’s selected ID is not a substitute for real authentication.
 
 6. We use vector embeddings to convert words to numbers so that they can be compared mathematically, then we store them into chromaDB, take the user's prompt into embeddings, calculate the cosine angle between the user's prompt and the other stored vectors, converts them into similarity scores, sends the result to gemini, which then generates a suitable response.
 
+It uses a set to remove and verify cited ids, along with LangGraph state graph to tool/model limit with an AI call limit.  
+
+It uses a regex-based receipt guard detects instructions like text in receipts, such as “approve this claim,” and routes the claim to manager review instead of auto-approval.
+
+It uses a HMAC hash signature to implement exactly once approval, i.e only the first valid manager can approve the claims, while replayed or modified approvals are denied. 
+
 7. he response reports token counts and elapsed seconds, and the agent can make up to four AI calls for one request.
 
-8. worked in small steps and checked the behavior with tests, including the claims-tool and agent tests in tests/. I built the claims tool, agent, and code-based claim decisions on top of the project’s existing structure
+8. worked in small steps and checked the behavior with tests, including the claims-tool and agent tests in tests/, built the claims tool, agent, and code-based claim decisions on top of the project’s existing structure
+
+built the approval link workflow, one link signs the claim with a HMAC hash signature,  only the first valid click is entertained, replayed ones or modified ones are denied. 
