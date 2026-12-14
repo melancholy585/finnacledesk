@@ -1,7 +1,7 @@
 # G.U.I.D.E. State: Module 5
 
-**Current stage:** Finish
-**Stages completed:** Start, Requirements, Execution Plan, Code Generation Plan, Code and Test Run
+**Current stage:** Finish - Complete
+**Stages completed:** Start, Requirements, Execution Plan, Code Generation Plan, Code and Test Run, Finish
 
 ## Stage sequence
 1. ☑ Start
@@ -10,4 +10,4 @@
 4. ☑ Execution plan
 5. ☑ Code generation plan
 6. ☑ Code and test run
-7. ☐ Finish
+7. ☑ Finish
